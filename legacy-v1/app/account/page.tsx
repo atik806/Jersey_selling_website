@@ -1,0 +1,6 @@
+"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useStore } from "@/components/store-provider";
+import { formatPrice } from "@/lib/catalog";
+export default function AccountPage() { const { ready, orders } = useStore(); return <main className="page-shell account-page"><div className="inner-page-heading"><span className="eyebrow accent-eyebrow">BROWSER-LOCAL HISTORY</span><h1>YOUR DEMO<br/><em>ORDERS.</em></h1><p>Orders placed in this concept store are saved only in this browser.</p></div>{!ready ? <p>Loading...</p> : orders.length ? <div className="account-orders">{orders.map((order) => <Link href={`/order/${order.id}`} key={order.id}><div><span>{new Date(order.createdAt).toLocaleDateString("en-BD", { dateStyle: "medium" })}</span><h2>{order.id}</h2><p>{order.items.reduce((sum, item) => sum + item.quantity, 0)} items · {order.status}</p></div><strong>{formatPrice(order.total)}</strong><ArrowRight size={21}/></Link>)}</div> : <div className="empty-cart"><h2>No demo orders yet.</h2><p>Find a jersey you love and try the browser-only checkout.</p><Link className="button-dark" href="/shop">SHOP JERSEYS <ArrowRight size={18}/></Link></div>}</main>; }

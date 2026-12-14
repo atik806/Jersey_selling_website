@@ -1,0 +1,7 @@
+legacy-v1
+.next
+.next-*
+node_modules
+package-lock.json
+playwright-report
+test-results
